@@ -1,0 +1,20 @@
+#!name=养基宝
+#!desc=过滤养基宝广告
+#!date=2026-12-25
+#!author=twilight0701
+#!homepage=https://github.com/twilight0701/proxy-modules-hub
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/ec/8a/1bec8a86-e172-a853-0145-c1b0c2501f34/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+#!category=去广告
+
+[Rule]
+DOMAIN,guanggao-prod.cn-shanghai.log.aliyuncs.com,REJECT
+
+[URL Rewrite]
+^https?://app-api[.]yangjibao[.]com/content/v1/ad/events(?:[?].*)?$ - REJECT
+^https?://lf-cdn-tos[.]bytescm[.]com/obj/static/ad/play-comp/playable-component-sdk/package[.]ugen[.]json(?:[?].*)?$ - REJECT
+
+[Script]
+yangjibao-ad = type=http-response,pattern=^https?://app-api[.]yangjibao[.]com/content/v1/ad/config(?:[?].*)?$,requires-body=1,max-size=1048576,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/twilight0701/proxy-modules-hub/main/js-script/yangjibao.js
+
+[MITM]
+hostname = %APPEND% app-api.yangjibao.com, lf-cdn-tos.bytescm.com

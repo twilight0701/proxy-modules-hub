@@ -1,0 +1,21 @@
+#!name=游民星空
+#!desc=过滤游民星空广告
+#!date=2026-12-25
+#!author=twilight0701
+#!homepage=https://github.com/twilight0701/proxy-modules-hub
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/f7/a8/d3f7a80c-90b4-d5af-e419-4d8f57bdc047/AppIcon-0-0-1x_U007epad-0-9-0-sRGB-85-220.png/512x512bb.jpg
+#!category=去广告
+
+[Rule]
+DOMAIN-SUFFIX,ja.gamersky.com,REJECT
+DOMAIN-SUFFIX,ja1.gamersky.com,REJECT
+
+[URL Rewrite]
+^http://.+[.]gamersky[.]com/.+/adSystem/ad/.+ - REJECT-DICT
+^https://.+[.]gamersky[.]com/v1/statisticAd - REJECT-DICT
+
+[Script]
+gamersky-list = type=http-response,pattern=^http://.+[.]gamersky[.]com/.+/lists/getListElements,requires-body=1,max-size=1048576,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/twilight0701/proxy-modules-hub/main/js-script/gamersky.js
+
+[MITM]
+hostname = %APPEND% *.gamersky.com
