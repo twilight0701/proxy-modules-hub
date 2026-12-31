@@ -7,7 +7,7 @@ meta:
   description: 过滤养基宝广告
   version: 1.0.0
   author: twilight0701
-  homepage: https://github.com/twilight0701/proxy-module-hub
+  homepage: https://github.com/twilight0701/proxy-modules-hub
   icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/ec/8a/1bec8a86-e172-a853-0145-c1b0c2501f34/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
   category: adblock
   tags: [ads, yangjibao]
@@ -24,10 +24,10 @@ rules:
 
 http-rewrites:
   - id: yangjibao-ad-events
-    match: ^https?://app-api[.]yangjibao[.]com/content/v1/ad/events(?:[?].*)?$
+    match: '^https?://app-api[.]yangjibao[.]com/content/v1/ad/events(?:[?].*)?$'
     action: reject
   - id: yangjibao-playable-sdk
-    match: ^https?://lf-cdn-tos[.]bytescm[.]com/obj/static/ad/play-comp/playable-component-sdk/package[.]ugen[.]json(?:[?].*)?$
+    match: '^https?://lf-cdn-tos[.]bytescm[.]com/obj/static/ad/play-comp/playable-component-sdk/package[.]ugen[.]json(?:[?].*)?$'
     action: reject
 
 scripts:
@@ -36,7 +36,7 @@ scripts:
     on: http-response
     api: reka/1
     match:
-      url: ^https?://app-api[.]yangjibao[.]com/content/v1/ad/config(?:[?].*)?$
+      url: '^https?://app-api[.]yangjibao[.]com/content/v1/ad/config(?:[?].*)?$'
     body: text
     timeout: 10
     code: |
