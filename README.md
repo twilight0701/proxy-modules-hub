@@ -1,4 +1,4 @@
-# proxy-module-lpx-hub
+# proxy-modules-hub
 
 个人代理脚本与规则的存放仓库，主要供自己学习和日常使用。
 
