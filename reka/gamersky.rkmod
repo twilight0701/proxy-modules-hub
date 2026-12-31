@@ -1,0 +1,58 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: gamersky-ads
+  name: 游民星空
+  description: 过滤游民星空广告
+  version: 1.0.0
+  author: twilight0701
+  homepage: https://github.com/twilight0701/proxy-module-hub
+  icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/f7/a8/d3f7a80c-90b4-d5af-e419-4d8f57bdc047/AppIcon-0-0-1x_U007epad-0-9-0-sRGB-85-220.png/512x512bb.jpg
+  category: adblock
+  tags: [ads, gamersky]
+  platforms: [ios, macos]
+  min-reka-version: 1.0.0
+
+mitm:
+  hostnames:
+    - *.gamersky.com
+
+rules:
+  - DOMAIN-SUFFIX, ja.gamersky.com, reject
+  - DOMAIN-SUFFIX, ja1.gamersky.com, reject
+
+http-rewrites:
+  - id: gamersky-ad-system
+    match: ^http://.++[.]gamersky[.]com/.+/adSystem/ad/.+
+    action: reject
+    response: dict
+  - id: gamersky-statistic-ad
+    match: ^https://.++[.]gamersky[.]com/v1/statisticAd
+    action: reject
+    response: dict
+
+scripts:
+  - id: gamersky-list
+    name: 游民星空列表广告过滤
+    on: http-response
+    api: reka/1
+    match:
+      url: ^http://.++[.]gamersky[.]com/.+/lists/getListElements
+    body: text
+    timeout: 10
+    code: |
+      export default function (ctx) {
+        const body = ctx.response.body;
+        if (!body) return null;
+
+        try {
+          const obj = JSON.parse(body);
+          if (Array.isArray(obj.listElements)) {
+            obj.listElements = obj.listElements.filter((item) => !("adCategory" in item));
+          }
+          return { body: JSON.stringify(obj) };
+        } catch (error) {
+          return null;
+        }
+      }

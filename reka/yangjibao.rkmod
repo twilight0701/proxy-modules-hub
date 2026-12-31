@@ -1,0 +1,65 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: yangjibao-ads
+  name: 养基宝
+  description: 过滤养基宝广告
+  version: 1.0.0
+  author: twilight0701
+  homepage: https://github.com/twilight0701/proxy-module-hub
+  icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/ec/8a/1bec8a86-e172-a853-0145-c1b0c2501f34/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+  category: adblock
+  tags: [ads, yangjibao]
+  platforms: [ios, macos]
+  min-reka-version: 1.0.0
+
+mitm:
+  hostnames:
+    - app-api.yangjibao.com
+    - lf-cdn-tos.bytescm.com
+
+rules:
+  - DOMAIN, guanggao-prod.cn-shanghai.log.aliyuncs.com, reject
+
+http-rewrites:
+  - id: yangjibao-ad-events
+    match: ^https?://app-api[.]yangjibao[.]com/content/v1/ad/events(?:[?].*)?$
+    action: reject
+  - id: yangjibao-playable-sdk
+    match: ^https?://lf-cdn-tos[.]bytescm[.]com/obj/static/ad/play-comp/playable-component-sdk/package[.]ugen[.]json(?:[?].*)?$
+    action: reject
+
+scripts:
+  - id: yangjibao-ad-config
+    name: 养基宝广告配置过滤
+    on: http-response
+    api: reka/1
+    match:
+      url: ^https?://app-api[.]yangjibao[.]com/content/v1/ad/config(?:[?].*)?$
+    body: text
+    timeout: 10
+    code: |
+      export default function (ctx) {
+        const body = ctx.response.body;
+        if (!body) return null;
+
+        try {
+          const payload = JSON.parse(body);
+          const data = payload && payload.data;
+
+          if (data && data.splash) {
+            data.splash.switch = false;
+            data.splash.ad_id = "";
+          }
+
+          if (data && data.feed && data.feed.discover) {
+            data.feed.discover.switch = false;
+            data.feed.discover.ad_id = "";
+          }
+
+          return { body: JSON.stringify(payload) };
+        } catch (error) {
+          return { body };
+        }
+      }
