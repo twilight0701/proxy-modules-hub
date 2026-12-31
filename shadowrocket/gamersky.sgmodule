@@ -1,14 +1,14 @@
 #!name=游民星空
 #!desc=过滤游民星空广告
-#!date=2026-12-25
+#!date=2027-01-01
 #!author=twilight0701
 #!homepage=https://github.com/twilight0701/proxy-modules-hub
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/f7/a8/d3f7a80c-90b4-d5af-e419-4d8f57bdc047/AppIcon-0-0-1x_U007epad-0-9-0-sRGB-85-220.png/512x512bb.jpg
 #!category=去广告
 
 [Rule]
-DOMAIN-SUFFIX,ja.gamersky.com,REJECT
-DOMAIN-SUFFIX,ja1.gamersky.com,REJECT
+DOMAIN-SUFFIX,ja.gamersky.com,REJECT,pre-matching
+DOMAIN-SUFFIX,ja1.gamersky.com,REJECT,pre-matching
 
 [URL Rewrite]
 ^http://.+[.]gamersky[.]com/.+/adSystem/ad/.+ - reject-dict
