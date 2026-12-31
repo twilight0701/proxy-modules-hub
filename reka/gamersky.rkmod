@@ -16,7 +16,7 @@ meta:
 
 mitm:
   hostnames:
-    - *.gamersky.com
+    - "*.gamersky.com"
 
 rules:
   - DOMAIN-SUFFIX, ja.gamersky.com, reject
@@ -24,11 +24,11 @@ rules:
 
 http-rewrites:
   - id: gamersky-ad-system
-    match: ^http://.++[.]gamersky[.]com/.+/adSystem/ad/.+
+    match: '^http://.+[.]gamersky[.]com/.+/adSystem/ad/.+'
     action: reject
     response: dict
   - id: gamersky-statistic-ad
-    match: ^https://.++[.]gamersky[.]com/v1/statisticAd
+    match: '^https://.+[.]gamersky[.]com/v1/statisticAd'
     action: reject
     response: dict
 
@@ -38,7 +38,7 @@ scripts:
     on: http-response
     api: reka/1
     match:
-      url: ^http://.++[.]gamersky[.]com/.+/lists/getListElements
+      url: '^http://.+[.]gamersky[.]com/.+/lists/getListElements'
     body: text
     timeout: 10
     code: |
