@@ -2,7 +2,7 @@
 #!desc=过滤养基宝广告
 #!date=2026-12-25
 #!author=twilight0701
-#!homepage=https://github.com/twilight0701/proxy-module-lpx-hub
+#!homepage=https://github.com/twilight0701/proxy-modules-hub
 #!loon_version=3.5.1(998)
 #!tag=去广告
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/ec/8a/1bec8a86-e172-a853-0145-c1b0c2501f34/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
@@ -16,7 +16,7 @@ DOMAIN,guanggao-prod.cn-shanghai.log.aliyuncs.com,REJECT
 ^https?:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad\/play-comp\/playable-component-sdk\/package\.ugen\.json(?:\?.*)?$ url reject
 
 [Script]
-http-response ^https?:\/\/app-api\.yangjibao\.com\/content\/v1\/ad\/config(?:\?.*)?$ script-path=https://raw.githubusercontent.com/twilight0701/proxy-module-lpx-hub/main/js-script/yangjibao.js, requires-body=true, timeout=10
+http-response ^https?:\/\/app-api\.yangjibao\.com\/content\/v1\/ad\/config(?:\?.*)?$ script-path=https://raw.githubusercontent.com/twilight0701/proxy-modules-hub/main/js-script/yangjibao/yangjibao.js, requires-body=true, timeout=10
 
 [MITM]
 hostname = %APPEND% app-api.yangjibao.com, lf-cdn-tos.bytescm.com
