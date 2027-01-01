@@ -15,15 +15,9 @@
 - `loon/`：Loon 模块，后缀 `.lpx`。
 - `js-script/`：模块依赖的 JS 脚本，按服务或模块名分目录。
 
-
-- 脚本保留上游脚本和源模块链接；官方源不可用时使用内置镜像。
-- Shadowrocket 参数页使用中文展示名，但 Script argument JSON 的内部 key 必须保持英文，占位符写成 `{{{中文展示名}}}`。
-- 参数集合变化时，同步器会更新参数页元数据，并按上游各 Script 的参数模板同步对应 JSON key；参数说明已人工润色且 key 集合不变时保留原文。
-- 上游 URL Rewrite、Script 条目或 MITM 域名出现无法映射的结构变化时，脚本会要求人工复核，不会强推。
-- MITM 已按社区常见写法使用 `*.googlevideo.com`；同步校验允许该通配域覆盖上游的 `rr*.googlevideo.com` 前缀。该改动会扩大匹配到的 Google Video 子域范围，仅用于模块现有脚本处理链路。
-
 ### 脚本分类
 
+- 一个上游服务或模块对应一个目录：`js-script/<service>/<role>.js`。
 - 同一服务只有一个独立脚本时，可先放在 `js-script/<service>/<name>.js`；脚本增多或出现配套资源时再拆分。
 - 多个模块共用的脚本放在 `js-script/_shared/`。
 - 脚本头部保留原始来源、源模块地址和必要版本信息；模块内优先引用 `main` 分支的 raw 地址。
